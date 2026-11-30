@@ -7,6 +7,7 @@ Shared coding, testing and git conventions. Each repo that follows them includes
 | [`UnrealCpp.md`](UnrealCpp.md) | Unreal C++: naming, files, order, formatting, comments, reflection categories, build files, logging |
 | [`UnrealTesting.md`](UnrealTesting.md) | Unreal Automation tests: where they live, what to test, simple tests and specs |
 | [`GitWorkflow.md`](GitWorkflow.md) | Commits, branches, pull requests, merging, submodules |
+| [`Documentation.md`](Documentation.md) | Markdown docs and `CLAUDE.md` files: keeping them concise and fit for a public repo |
 | [`Branding.md`](Branding.md) | The brand placeholders the other files use, and the `Branding.json` that sets them |
 
 ## Adopting it in a repo
