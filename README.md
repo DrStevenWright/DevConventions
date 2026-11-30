@@ -11,7 +11,7 @@ Shared coding, testing and git conventions. Each repo that follows them includes
 
 ## Adopting it in a repo
 
-1. Add this repo as a submodule at `Conventions/`.
+1. Add this repo as a submodule at `Docs/Conventions/`.
 2. Add a `Branding.json` at the repo's root (see [`Branding.md`](Branding.md)).
 3. In the repo's `CLAUDE.md`, say that the repo follows these conventions, with a short "In short" and a link to each file.
 4. Put the repo's own additions in its own files, each opening with the DevConventions file it follows. A repo's `Docs/GitWorkflow.md`, for example, starts with "Follows `Conventions/GitWorkflow.md`, and adds:", linking that file, then lists its scopes and anything else of its own.
