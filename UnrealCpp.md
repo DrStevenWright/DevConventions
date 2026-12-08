@@ -35,7 +35,7 @@ Names the editor derives from identifiers ("`<Prefix>` Pawn" in class pickers) s
 
 - **`<Prefix>`** goes on plugins, modules, log categories, repos and projects (`<Prefix>Core`, `Log<Prefix>XrPlatform`), and **`<MacroPrefix>`** only on macros.
 - **Prefix reflected types** (`UCLASS`, `USTRUCT`, `UENUM`, `UINTERFACE`): `A<Prefix>Pawn`, `E<Prefix>Hand`. Their names are global and UHT can't namespace them, so the prefix stops a clash with an engine or project type, which fails at load (most likely for names that copy the engine's pattern, such as `UInputTrigger…`).
-- **Plain C++ types, free functions and constants go in a `<Prefix>` namespace** instead, nested one level by area where useful, keeping Epic's letter prefix: `<Prefix>::Input::FMotionInputKey`, not `F<Prefix>MotionInputKey`; `<Prefix>::Math::ToYawOnly`. Module classes (`F<Prefix>XrArbiterModule`) keep the prefix, because they appear in logs and crash stacks.
+- **Plain C++ types, free functions and constants go in a `<Prefix>` namespace** instead, nested by module or area where useful, keeping Epic's letter prefix: `<Prefix>::Input::FMotionInputKey`, not `F<Prefix>MotionInputKey`; `<Prefix>::Math::ToYawOnly`. A narrow area within a module may nest once more (`<Prefix>::XrGame::Config::FindFirstEntry`), which also lets its names drop the area's word. Module classes (`F<Prefix>XrArbiterModule`) keep the prefix, because they appear in logs and crash stacks.
 - **Using namespaces:** never put `using` at global scope in a header; it leaks into every includer. In a header, write the namespace out or define the code inside its namespace block. In a `.cpp`, use the namespace block or list `using` declarations straight after the includes (`using <Prefix>::XrArbiter::FXrSelection;`), preferring declarations to `using namespace` so each file shows what it depends on.
 
 ### Variables: members versus everything else
@@ -90,6 +90,7 @@ Each module's `Source/<Module>/` has `Public/` and `Private/`.
 
 - **Public headers go in `Public/<Module>/`**, so every include names its module: `#include "<Prefix>Input/<Prefix>InputSettings.h"`. Module-only headers go in `Private/`.
 - **Define a function where its header expects it:** inline in its header, or in that header's own `.cpp` (`Foo.h`, `Foo.cpp`), never in a `.cpp` named after another header. A header with only types and inline functions gets no `.cpp`; UHT's generated code compiles on its own.
+- **Gather a module's free helper functions in one `<Module>Utils.h`** (`<Prefix>InputUtils.h`), with its `.cpp` if it needs one, rather than a header per topic, so they're easy to find. They go in the module's namespace; a `Utils` namespace inside it is optional. A set of helpers big enough to stand alone becomes its own module instead. This is for a feature module's helpers: a base module that is itself a collection of general utilities keeps a header per area (`<Prefix>DelegateUtils.h`, `<Prefix>ObjectUtils.h`), since the area is what names them. Helpers that serve only one area's types stay in that area's header, in a nested namespace named for the area (see Prefixes), rather than in the module's `Utils.h`.
 - **Split a large `.cpp` only along clean lines,** into `<Header>_<Subcategory>.cpp` beside it (`<Prefix>XrArbiter_Runtimes.cpp`), and only when the parts are separate in what they do and what they use: each depends on the header's API, not on another part's file-local helpers or state.
 - **Split by area, not by kind of type.** At about six to eight files, give an area a folder (such as `MotionController/`) with the same name under `Public/<Module>/` and `Private/`, so a header and its `.cpp` sit in the same place. At most two levels deep, module-wide files at the top, no `Classes/` or `Structs/` folders.
 - **Split a module whose areas share little into modules**, rather than adding folders.
@@ -104,6 +105,13 @@ Each module's `Source/<Module>/` has `Public/` and `Private/`.
   Includes that need a fixed order (such as between `AllowWindowsPlatformTypes.h` and `HideWindowsPlatformTypes.h`) stay as they are; sort around the block.
 - **Declare functions before data members** in each access section (and any group within one): the section's functions, then its data members, `UPROPERTY` members included.
 - **Keep each type's methods together in a `.cpp`,** types in header order, never interleaved. All file-local helpers go in one anonymous namespace at the top, after the includes.
+- **Where a `.cpp` implements several classes or types, precede each group with a banner** naming its type. Banners that mark sections within one type take the same form. A banner has a line of dashes above and below, each 120 columns wide, and two blank lines before it:
+
+  ```cpp
+  //----------------------------------------------------------------------------------------------------------------------
+  // Type or section name
+  //----------------------------------------------------------------------------------------------------------------------
+  ```
 
 ## Formatting
 
@@ -117,12 +125,31 @@ Each module's `Source/<Module>/` has `Public/` and `Private/`.
 
 Comments on `UCLASS`, `USTRUCT`, `UENUM` (and its values), `UPROPERTY` and `UFUNCTION` become editor tooltips, and a settings class's comment describes its page. Write them for the designer or developer using the feature, not for someone reading the code.
 
-- **Say what it does and when to change it:** the effect, the unit, the default or special value (`None` means …), and anything that needs a restart.
+- **Say what it does and when to change it:** the effect, the unit, the default or special value ('None' means …), and anything that needs a restart.
 - **Leave out how it works:** what reads it, when config is read, why the class exists, API or extension names (`XR_EXT_user_presence`) and which runtimes support it. Say what the user sees instead ("where the device doesn't report it"). Put the how in the `.cpp` or the plugin's `CLAUDE.md`, since anything directly above the declaration becomes the tooltip.
 - **On a settings class, describe the scope, not the contents:** which area the page covers and who it applies to (the project or just you). Listing the settings goes stale.
 - **Keep them short, in full sentences.** A tooltip that needs a paragraph suggests a setting doing too much.
+- **Write a function's doc comment in docstring style,** with an `@param` for each parameter and an `@return` for a return value, above its declaration. This matters most for a function exposed to Blueprint, whose node shows each tag on its pin's tooltip. Leave out the world-context parameter, which Blueprint hides.
 
-Every class's doc comment says whether it holds replicated state ("Local-only: holds no replicated state").
+  ```cpp
+  /**
+   * Finds the hand mesh that follows the given hand.
+   * @param hand The hand whose mesh to find.
+   * @return The hand mesh, or null if the pawn has none for that hand.
+   */
+  UFUNCTION(BlueprintCallable, Category = "<Brand>|Hands")
+  U<Prefix>HandMeshComponent* FindHandMesh(E<Prefix>Hand hand) const;
+  ```
+
+In any comment, wrap a reference to a specific enum value or property in single quotes, so it doesn't read as an ordinary word: "'None' leaves the choice to the project override", not "None leaves the choice to the project override"; "disable this and set 'Scale' instead". Name a property by its editor label in a comment that becomes a tooltip ('Hide When Untracked'), and by its identifier elsewhere ('bHideWhenUntracked').
+
+Where a class holds replicated state, its doc comment says so. Don't note that a class holds none ("Local-only: holds no replicated state").
+
+## Blueprint functions
+
+- **Use `BlueprintCallable`, not `BlueprintPure`, for `const` member functions:** a `const` `BlueprintCallable` function is already pure. Add `BlueprintPure = false` to one that should have execution pins.
+- `BlueprintPure` is still needed where a function can't be `const`, such as a `static` function in a function library.
+- **Expose a setter to Blueprint only if Blueprint needs it, or if it is safe to call at any time,** play included. A value fixed once set up, such as which hand a component is for, gets an `EditAnywhere` (or `EditDefaultsOnly`) `BlueprintReadOnly` property for the details panel, and a C++-only setter for setup code that refuses changes once play has begun.
 
 ## Reflection categories
 
@@ -139,6 +166,15 @@ Every class's doc comment says whether it holds replicated state ("Local-only: h
   - Properties get `Category = NoCategory`, which shows them without a group header. Leaving `Category` off makes UHT use the class name ("`<Prefix>` Input Settings"). Use a real category only for a group distinct from the rest of the page.
 - **Components also set `ClassGroup = (<Brand>)`** (the Add Component menu) and `meta = (BlueprintSpawnableComponent)`.
 - Vendor plugins keep their own categories.
+
+## Object pointers
+
+- **Declare `UObject` pointer members that are `UPROPERTY`s as `TObjectPtr`** (`TObjectPtr<APawn> OwningPawn`), not raw pointers. The `UPROPERTY` is what lets the garbage collector see the reference; `TObjectPtr` is Epic's standard for these members, adding access tracking and lazy loading in editor builds, and compiles to a raw pointer in packaged builds. Locals, parameters and return values stay raw pointers.
+
+## Asset references
+
+- **Don't hard-code asset paths in C++** (`ConstructorHelpers::FObjectFinder`, `FClassFinder` or literal paths in `FSoftObjectPath`). Expose the reference as a `UPROPERTY` and set it in a Blueprint subclass, a data asset or config, so the asset can move or be swapped without a code change.
+- **Temporary code is the exception:** a placeholder, test or prototype may hard-code a path as a shortcut, and should say it is temporary.
 
 ## Build files and plugin descriptors
 

@@ -11,6 +11,15 @@ These apply to every Unreal Engine project that follows DevConventions. Names in
 
 A full test name runs one test, a prefix runs a group. In the editor: Tools > Session Frontend > Automation, filter on `<Prefix>`.
 
+## When to test
+
+Tests pay for themselves on code whose design has settled. While a design is still changing, tests of its internals mostly add rework.
+
+- **Test settled contracts now:** pure logic, data formats and validation, and rules that span files.
+- **Leave code in flux untested on purpose.** Check it in play and through debug views, and say in the PR's Testing section that it isn't covered.
+- **Test a component's behaviour once its design settles,** through its public API, in a world if it needs one (see below).
+- **When fixing a bug,** add a test if one is cheap at the level the code already lives at.
+
 ## What to test
 
 Test decisions, not wiring: code that makes a choice a reader could get wrong, or a later change could quietly break.
@@ -23,7 +32,9 @@ Test decisions, not wiring: code that makes a choice a reader could get wrong, o
 
 Skip thin pass-throughs to the engine, plain getters, and tests that only restate the implementation.
 
-**Make logic testable rather than leave it untested.** Put a decision behind a seam: an interface the test can fake (`IXrControllerSource` for `FXrControllerMonitor`), or a function that takes its inputs as arguments rather than reading the machine (`ChooseRuntime`). What truly needs hardware gets a script or a device run, and the PR's Testing section says what wasn't covered.
+**Don't reorganise code to test it.** Code keeps the place its design gives it: move logic out of a class only when it is useful on its own, not so a test can reach it. Logic that already stands apart can take its inputs as arguments rather than reading the machine (`ChooseRuntime`), or use an interface the test can fake (`IXrControllerSource` for `FXrControllerMonitor`). Otherwise test it through the class's behaviour, in a world if need be, or leave it untested and say so. What truly needs hardware gets a script or a device run, and the PR's Testing section says what wasn't covered.
+
+**Never widen access for a test.** Don't make a function public, or Blueprint-callable, or drop a restriction on its caller, only so a test can reach it. Test through the public API where it reaches the decision; a new type or file that exists only so a test can call it is complexity, not coverage. When a test truly needs a restricted function, use a test-only access token: one shared way in for tests, kept out of production code by a check script rather than by a comment. Avoid per-class `friend` declarations naming a test, which put test names into production headers.
 
 ## Simple tests and specs
 
@@ -50,7 +61,7 @@ Skip thin pass-throughs to the engine, plain getters, and tests that only restat
 
 ## Tests that need a world, PIE or a device
 
-These are slower and more fragile, but sometimes the only way to test a feature in depth. Write them when needed, and make them **opt-in** so the default run stays fast and reliable:
+These are slower and more fragile, but they test a component as it is organised, through its own behaviour, so they suit components whose design has settled. Write them when needed, and make them **opt-in** so the default run stays fast and reliable:
 
 - Name them inside their plugin as usual, so opting in can target one area.
 - Add `EAutomationTestFlags::Disabled` unless the run opts in. The test macros read their flags each time tests are listed, so the flags can come from a function that checks an opt-in switch.
