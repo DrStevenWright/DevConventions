@@ -39,15 +39,16 @@ Optional: use one when the change sits in one area, and leave it out when it spa
 
 ### Breaking changes
 
-While a project's major version is 0, mark nothing as breaking (no `!`, no `BREAKING CHANGE:` footer): any 0.x change may break dependent projects. List what they must change in the PR description instead. The repo's own workflow file says where its version lives. Start marking breaking changes at 1.0.
+While a project's major version is 0, mark nothing as breaking (no `!`, no `BREAKING CHANGE:` footer): any 0.x change may break dependent projects, and the PR doesn't list what they must change. The repo's own workflow file says where its version lives. Start marking breaking changes at 1.0.
 
 ## Pull requests
 
 - **Title:** the commit subject format. With squash merges it becomes the commit subject on `main`.
-- **Description:** it becomes the commit body on `main`, so keep it short and scannable:
-  - **Overview first:** a short bullet list of what was added, fixed or optimised, one line each, leaving out comment and `.md` changes (a docs-only PR gives only the general flavour);
-  - **Details last:** implementation detail only where it is the point of the PR (a refactor, say) or would otherwise surprise a reviewer;
-  - **Host project updates:** for a repo other projects include as a submodule, what they must change (renamed classes, config paths, macro signatures). Omit if nothing;
+- **Description:** it becomes the commit body on `main`, so keep it short and scannable, in these sections, each under its own `##` heading:
+  - **Summary:** what the PR does, in a few short, plain sentences. Use a bullet list only when it can't be said that briefly. Leave out comment and `.md` changes (a docs-only PR gives only the general flavour).
+  - **Details:** what was added, fixed or optimised, one bullet each, with implementation detail only where it is the point of the PR (a refactor, say) or would otherwise surprise a reviewer.
+    - A submodule update is one line linking the submodule's latest merged PR. Describe what it brings only when this PR's own changes rely on it.
+  - **Host project updates:** for a released repo (version 1.0.0 or later) that other projects include as a submodule, what they must change (renamed classes, config paths, macro signatures). Omit it before 1.0.0, or if there is nothing to change.
   - **Testing:** what you built and ran (build, the repo's checks, automation tests, PIE, device), and what you didn't test.
 - Open each PR against its own repo's `main`.
 
