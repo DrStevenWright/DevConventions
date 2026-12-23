@@ -11,7 +11,7 @@ All names follow [Conventional Commits](https://www.conventionalcommits.org/).
 | `feat` | New behaviour or API for users |
 | `fix` | A bug fix |
 | `refactor` | A change that adds no feature and fixes no bug (renames, moves, removing unused code) |
-| `docs` | Documentation only, including CLAUDE.md files |
+| `docs` | Documentation only, including `AGENTS.md` files |
 | `test` | Adding or changing tests only |
 | `chore` | Upkeep with no change for users: tooling, config, dependency and submodule updates |
 | `ci` | CI configuration |
@@ -35,7 +35,7 @@ Optional: use one when the change sits in one area, and leave it out when it spa
 
 - Subject: `<type>(<scope>): <imperative summary>`, e.g. `feat(core): add U<Prefix>GameInstance`, `fix: fall back when the Meta OpenXR runtime is missing`.
 - Branch commits don't reach `main` (see [Merging](#merging)), so they can be as small as you like, but their subjects still follow the format because they show in the PR.
-- **Before committing, bring the CLAUDE.md files up to date** with the whole diff: the repo's own and those of the folders it touches, in the same commit. Don't update them with every change along the way. Update one sooner only when leaving it would mislead later work, such as after renaming a class or moving a file.
+- **Before committing, bring the `AGENTS.md` files up to date** with the whole diff: the repo's own and those of the folders it touches, in the same commit. Don't update them with every change along the way. Update one sooner only when leaving it would mislead later work, such as after renaming a class or moving a file.
 - **No AI attribution:** no `Co-Authored-By` lines for AI assistants in commits, and no "Generated with" lines in PR descriptions.
 
 ### Breaking changes

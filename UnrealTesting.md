@@ -25,7 +25,7 @@ Tests pay for themselves on code whose design has settled. While a design is sti
 Test decisions, not wiring: code that makes a choice a reader could get wrong, or a later change could quietly break.
 
 - **Logic and small state machines:** vote systems, config parsing, runtime selection, a controller monitor.
-- **Contracts the signature doesn't show:** "a tie goes to the first vote cast", "a mask query is false for `None`". A rule that lives only in a doc comment or a CLAUDE.md stays true only with a test.
+- **Contracts the signature doesn't show:** "a tie goes to the first vote cast", "a mask query is false for `None`". A rule that lives only in a doc comment or an `AGENTS.md` stays true only with a test.
 - **Rules that span files:** a version header matching every `.uplugin`'s `VersionName`, or a config parser reading what Project Settings writes.
 - **Behaviour found on a device:** replay a sequence a headset produced (such as empty interaction profiles for a few hundred ms before the hand profiles), so the fix can't regress unnoticed.
 - **Error paths in the contract:** what must be logged (`AddExpectedError`) and what must not crash.
