@@ -34,6 +34,7 @@ Write **`<Brand>`** in prose and display text, and `<Prefix>` only where an iden
 | Comments and docs | `<Brand>` | "the `<Brand>` framework" |
 | Type names, files, namespaces | `<Prefix>` | `U<Prefix>InputAction`, `<Prefix>::Input` |
 | Plugin, module, repo and log category names | `<Prefix>` | `<Prefix>Input`, `Log<Prefix>Input` |
+| Console variables and automation tests | `<Prefix>` | `<Prefix>.XrGame.DebugHands`, `<Prefix>.Base.Version` |
 | Macros | `<MacroPrefix>` | `<MacroPrefix>LOG` |
 
 Names the editor derives from identifiers ("`<Prefix>` Pawn" in class pickers) stay as they are. Don't sweep comments: use `<Brand>` in files you touch anyway and in new text.

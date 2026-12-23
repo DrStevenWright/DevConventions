@@ -28,7 +28,7 @@ Test decisions, not wiring: code that makes a choice a reader could get wrong, o
 - **Contracts the signature doesn't show:** "a tie goes to the first vote cast", "a mask query is false for `None`". A rule that lives only in a doc comment or an `AGENTS.md` stays true only with a test.
 - **Rules that span files:** a version header matching every `.uplugin`'s `VersionName`, or a config parser reading what Project Settings writes.
 - **Behaviour found on a device:** replay a sequence a headset produced (such as empty interaction profiles for a few hundred ms before the hand profiles), so the fix can't regress unnoticed.
-- **Error paths in the contract:** what must be logged (`AddExpectedError`) and what must not crash.
+- **Error paths in the contract:** what the code returns or does instead, and what must not crash.
 
 Skip thin pass-throughs to the engine, plain getters, and tests that only restate the implementation.
 
@@ -57,6 +57,7 @@ Skip thin pass-throughs to the engine, plain getters, and tests that only restat
 - **Editor start-up dominates** (tens of seconds against milliseconds of tests), so the number of tests, and simple versus spec, hardly matters. Run them in one batch, narrowing by prefix while working on one area.
 - **Simulate time; don't wait for it.** Code with timers takes delta time as a parameter, and tests step it with fixed frames (`UpdateFor(monitor, 2.0f)`), so a two-second delay tests at once and the same way every run.
 - **Clean up global state.** Console variables, config values and delegates outlive a test: use test-only names (`<Prefix>.Base.Tests.IntVar`) and leave nothing behind.
+- **Don't depend on the wording of log output,** in a test or a check script, since rewording a message would break it. Check the result instead: a return value, a state or a call. Where a test has to cause an error, use `AddExpectedError` only to stop that error failing the test, and match as little of its text as you can.
 - **Watch the build cost.** Test modules build into every editor build and rebuild when their included headers change: one file per area, including only what it tests.
 
 ## Tests that need a world, PIE or a device
