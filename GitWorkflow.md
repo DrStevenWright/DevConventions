@@ -11,7 +11,7 @@ All names follow [Conventional Commits](https://www.conventionalcommits.org/).
 | `feat` | New behaviour or API for users |
 | `fix` | A bug fix |
 | `refactor` | A change that adds no feature and fixes no bug (renames, moves, removing unused code) |
-| `docs` | Documentation only, including `AGENTS.md` files |
+| `docs` | Documentation only, including `AGENTS.md` files and `AgentDocs/` |
 | `test` | Adding or changing tests only |
 | `chore` | Upkeep with no change for users: tooling, config, dependency and submodule updates |
 | `ci` | CI configuration |

@@ -1,22 +1,35 @@
 # Documentation
 
-These apply to the Markdown docs in every repo that follows DevConventions: `README.md`, `AGENTS.md` files and `Docs/`. Write them as you write the code, not as a later pass. Use the spelling of the repo's `<Language>` (see [`Branding.md`](Branding.md)).
+These apply to the Markdown docs in every repo that follows DevConventions: `README.md`, `Docs/`, `AGENTS.md` files and `AgentDocs/`. Write them as you write the code, not as a later pass. Use the spelling of the repo's `<Language>` (see [`Branding.md`](Branding.md)).
 
 ## Who each file is for
 
 - **`README.md` and `Docs/` are for people:** what the project is, how to set it up and use it.
 - **`AGENTS.md` files are for AI assistants,** whichever one is used: the rules and context for working in the folder that holds the file and those below it. Keep them out of `Docs/`.
-- **Links go one way.** An `AGENTS.md` may point to source and docs. Source files, config comments and human-facing docs never send the reader to an `AGENTS.md`; say there what the reader needs.
+- **`AgentDocs/`, in the repo's root, is for AI assistants too:** longer reference that only some tasks need. Only `AGENTS.md` files and other `AgentDocs/` files link to it.
+- **Links go one way.** An `AGENTS.md` or `AgentDocs/` file may point to source and docs. Source files, config comments and human-facing docs never send the reader to either; say there what the reader needs.
 - **Add no `CLAUDE.md` or `CLAUDE.local.md`.** Claude Code reads `AGENTS.md`, but by default not when either of those is in the working folder or above it.
 
 ## Keep it concise
 
-`AGENTS.md` files are loaded into an AI assistant's context in every session that works in their folder, so their length has a cost, and short, direct rules are followed more reliably than long paragraphs.
-
 - **Short sentences, one point each.** No lead-in sentences, and no point made twice.
 - **Keep:** every rule; the reason for it where the reason guides edge cases (a load-phase limit, why a setting lives where it does); project-facing contracts such as config paths, asset paths and key names.
 - **Cut:** history and narrative (how something came to be, approaches since replaced), and inventories the code already shows (lists of classes and headers). Keep only what a reader of one file would miss.
-- **Say it once.** A rule lives in one place; elsewhere, refer to it. A child `AGENTS.md` adds only what is specific to its folder.
+- **Say it once.** A rule lives in one place; elsewhere, refer to it.
+
+## What goes in an `AGENTS.md`
+
+An assistant loads these files in every session that works in their folder, so each line has a cost.
+
+- **Keep a line only if it passes both tests:** the assistant couldn't find it by reading the code, and would get something wrong without it. Leave out overviews of the code and descriptions of how it works.
+- **One concrete, checkable rule per bullet.** Pair each "don't" with what to do instead.
+- **Aim for 8 KB a file, and 12 KB at most.** Keep a file and all its parents, the host project's included, under 32 KiB together, since some assistants stop reading there.
+- **Put guidance where it loads by itself.** Where a topic has a folder of its own, give that folder an `AGENTS.md`.
+- **Otherwise, move long reference to `AgentDocs/`,** and say in the `AGENTS.md` when to read it, naming the classes or assets it covers: "Read X before changing Y". Link to 10 files or fewer.
+- **Keep a rule in the `AGENTS.md`** if an assistant could break it without knowing there was more to read.
+- **Don't repeat** a README, a parent file or these conventions. The exception is the root file's "In short" line for each convention.
+- **Use ordinary links,** not `@file` imports, which load the file every time.
+- **Turn a rule into a check** where a script can test it.
 
 ## Write for a public reader
 
