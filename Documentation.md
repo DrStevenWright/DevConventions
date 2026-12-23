@@ -22,6 +22,8 @@ These apply to the Markdown docs in every repo that follows DevConventions: `REA
 An assistant loads these files in every session that works in their folder, so each line has a cost.
 
 - **Keep a line only if it passes both tests:** the assistant couldn't find it by reading the code, and would get something wrong without it. Leave out overviews of the code and descriptions of how it works.
+- **Prefer a code comment where it would be seen.** Ask: would someone breaking this rule have the commented line in front of them? If so, put the rule and its reason in a comment there, not here. Keep it here if it is about code that doesn't exist yet, spans several files, or is about assets or commands.
+- **Keep a rule in both places** only if breaking it is costly and easy to do from another file. Keep the reason in the comment, and only the rule here.
 - **One concrete, checkable rule per bullet.** Pair each "don't" with what to do instead.
 - **Aim for 8 KB a file, and 12 KB at most.** Keep a file and all its parents, the host project's included, under 32 KiB together, since some assistants stop reading there.
 - **Put guidance where it loads by itself.** Where a topic has a folder of its own, give that folder an `AGENTS.md`.
