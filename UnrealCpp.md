@@ -133,7 +133,7 @@ Each module's `Source/<Module>/` has `Public/` and `Private/`.
 Comments on `UCLASS`, `USTRUCT`, `UENUM` (and its values), `UPROPERTY` and `UFUNCTION` become editor tooltips, and a settings class's comment describes its page. Write them for the designer or developer using the feature, not for someone reading the code.
 
 - **Say what it does and when to change it:** the effect, the unit, the default or special value ('None' means …), and anything that needs a restart.
-- **Leave out how it works:** what reads it, when config is read, why the class exists, API or extension names (`XR_EXT_user_presence`) and which runtimes support it. Say what the user sees instead ("where the device doesn't report it"). Put the how in the `.cpp` or the plugin's `AGENTS.md`, since anything directly above the declaration becomes the tooltip.
+- **Leave out how it works:** what reads it, when config is read, why the class exists, API or extension names (`XR_EXT_user_presence`) and which runtimes support it. Say what the user sees instead ("where the device doesn't report it"). Put the how in the `.cpp`, since anything directly above the declaration becomes the tooltip.
 - **On a settings class, describe the scope, not the contents:** which area the page covers and who it applies to (the project or just you). Listing the settings goes stale.
 - **Keep them short, in full sentences.** A tooltip that needs a paragraph suggests a setting doing too much.
 - **Write a function's doc comment in docstring style,** with an `@param` for each parameter and an `@return` for a return value, above its declaration. This matters most for a function exposed to Blueprint, whose node shows each tag on its pin's tooltip. Leave out the world-context parameter, which Blueprint hides.
