@@ -12,6 +12,7 @@ A brand belongs to a repo, not to a person: a game built on a framework under an
 | `<Prefix>` | `prefix` | The identifier prefix: plugins, modules, reflected types, the namespace, log categories, repos, and the root of dotted names such as automation tests and console variables |
 | `<MacroPrefix>` | `macroPrefix` | The macro prefix, including its trailing underscore |
 | `<Copyright>` | `copyright` | The copyright line that starts every code file, without the comment marker |
+| `<Language>` | `language` | The language and spelling of code, comments, display text and docs, as a tag such as `en-GB` or `en-US` |
 
 ## Example
 
@@ -22,7 +23,8 @@ A repo branded DRS has this `Branding.json`:
 	"brand": "DRS",
 	"prefix": "Drs",
 	"macroPrefix": "DRS_",
-	"copyright": "Copyright (c) 2026 Steven Wright. Licensed under the MIT License."
+	"copyright": "Copyright (c) 2026 Steven Wright. Licensed under the MIT License.",
+	"language": "en-GB"
 }
 ```
 
@@ -35,3 +37,4 @@ So, in that repo:
 | `Category = "<Brand>\|Input"`, `ClassGroup = (<Brand>)` | `Category = "DRS\|Input"`, `ClassGroup = (DRS)` |
 | `<Prefix>.<Plugin>.<Area>` | `Drs.Base.Version` |
 | `// <Copyright>` | `// Copyright (c) 2026 Steven Wright. Licensed under the MIT License.` |
+| `<Language>` spelling | `HandColour`, not `HandColor` |

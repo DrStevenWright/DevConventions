@@ -15,6 +15,13 @@ Every code file starts with the brand's copyright line: `// <Copyright>` in `.h`
 
 ## Naming
 
+### Spelling
+
+Use the spelling of the project's `<Language>` in identifiers, comments and display text. For `en-GB`: `Colour`, `Metres`, `Utilisation`, `Cancelled`.
+
+- **Engine and third-party names stay as they are:** `FLinearColor`, `ETriggerEvent::Canceled`, an `Initialize()` override, and strings that must match an engine or asset name, such as a material parameter called `Color`.
+- **A project's own name for an engine concept still takes the project's spelling:** `GetGpuUtilisation` in `en-GB`, even though it calls the engine's `GetGPUUtilization`.
+
 ### Spelling of the brand
 
 Write **`<Brand>`** in prose and display text, and `<Prefix>` only where an identifier needs Unreal's camel-case.
@@ -100,7 +107,7 @@ Each module's `Source/<Module>/` has `Public/` and `Private/`.
 - **Includes:** three groups, one blank line between them, skipping empty ones:
   1. what must come first: the `.cpp`'s own header, or `CoreMinimal.h` in a header;
   2. everything else, sorted alphabetically by path, with `#if` blocks of includes at the end. Don't separate project and engine headers: the module folder already groups them;
-  3. what must come last: the `.generated.h`, or `UE_INLINE_GENERATED_CPP_BY_NAME` in a `.cpp`.
+  3. what must come last: the `.generated.h`, or `UE_INLINE_GENERATED_CPP_BY_NAME(<File>)` in a `.cpp`. Every `.cpp` whose header has reflected types includes it.
 
   Includes that need a fixed order (such as between `AllowWindowsPlatformTypes.h` and `HideWindowsPlatformTypes.h`) stay as they are; sort around the block.
 - **Declare functions before data members** in each access section (and any group within one): the section's functions, then its data members, `UPROPERTY` members included.
@@ -126,7 +133,7 @@ Each module's `Source/<Module>/` has `Public/` and `Private/`.
 Comments on `UCLASS`, `USTRUCT`, `UENUM` (and its values), `UPROPERTY` and `UFUNCTION` become editor tooltips, and a settings class's comment describes its page. Write them for the designer or developer using the feature, not for someone reading the code.
 
 - **Say what it does and when to change it:** the effect, the unit, the default or special value ('None' means …), and anything that needs a restart.
-- **Leave out how it works:** what reads it, when config is read, why the class exists, API or extension names (`XR_EXT_user_presence`) and which runtimes support it. Say what the user sees instead ("where the device doesn't report it"). Put the how in the `.cpp` or the plugin's `CLAUDE.md`, since anything directly above the declaration becomes the tooltip.
+- **Leave out how it works:** what reads it, when config is read, why the class exists, API or extension names (`XR_EXT_user_presence`) and which runtimes support it. Say what the user sees instead ("where the device doesn't report it"). Put the how in the `.cpp` or the plugin's `AGENTS.md`, since anything directly above the declaration becomes the tooltip.
 - **On a settings class, describe the scope, not the contents:** which area the page covers and who it applies to (the project or just you). Listing the settings goes stale.
 - **Keep them short, in full sentences.** A tooltip that needs a paragraph suggests a setting doing too much.
 - **Write a function's doc comment in docstring style,** with an `@param` for each parameter and an `@return` for a return value, above its declaration. This matters most for a function exposed to Blueprint, whose node shows each tag on its pin's tooltip. Leave out the world-context parameter, which Blueprint hides.
@@ -185,6 +192,7 @@ Where a class holds replicated state, its doc comment says so. Don't note that a
 
 - Each module declares its `Log<Prefix><Module>` category in its public module header (`DECLARE_LOG_CATEGORY_EXTERN`) and defines it in the module's `.cpp`.
 - That `.cpp` also holds `IMPLEMENT_MODULE`, with `FDefaultModuleImpl` unless the module has real startup or shutdown logic. Don't add a module class just to log start-up.
+- **When a component's owner lacks something it needs,** the error gives the component's C++ class, the owner's class (not the instance name), what is missing, then "therefore" and the consequence: `U<Prefix>BodyComponent: owner class BP_<Prefix>Pawn_C has no XR manager, therefore the user's body cannot be estimated.`
 
 ## Open items
 
