@@ -35,7 +35,7 @@ Optional: use one when the change sits in one area, and leave it out when it spa
 
 - Subject: `<type>(<scope>): <imperative summary>`, e.g. `feat(core): add U<Prefix>GameInstance`, `fix: fall back when the Meta OpenXR runtime is missing`.
 - Branch commits don't reach `main` (see [Merging](#merging)), so they can be as small as you like, but their subjects still follow the format because they show in the PR.
-- **Before committing, bring the `AGENTS.md` files up to date** with the whole diff: the repo's own and those of the folders it touches, in the same commit. Don't update them with every change along the way. Update one sooner only when leaving it would mislead later work, such as after renaming a class or moving a file.
+- **Before committing, check whether the diff makes any line in an `AGENTS.md` or `AgentDocs/` file wrong,** or creates a rule that belongs there. Usually neither is true, and nothing needs to change. When you add or change a rule, check that no parent file, linked file or convention says otherwise.
 - **No AI attribution:** no `Co-Authored-By` lines for AI assistants in commits, and no "Generated with" lines in PR descriptions.
 
 ### Breaking changes

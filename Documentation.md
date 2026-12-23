@@ -1,6 +1,6 @@
 # Documentation
 
-These apply to the Markdown docs in every repo that follows DevConventions: `README.md`, `Docs/`, `AGENTS.md` files and `AgentDocs/`. Write them as you write the code, not as a later pass. Use the spelling of the repo's `<Language>` (see [`Branding.md`](Branding.md)).
+These apply to the Markdown docs in every repo that follows DevConventions: `README.md`, `Docs/`, `AGENTS.md` files and `AgentDocs/`. Write `README.md` and `Docs/` as you write the code, not as a later pass; when to check the files for assistants is in [`GitWorkflow.md`](GitWorkflow.md). Use the spelling of the repo's `<Language>` (see [`Branding.md`](Branding.md)).
 
 ## Who each file is for
 
