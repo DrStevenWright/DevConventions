@@ -150,6 +150,8 @@ Comments on `UCLASS`, `USTRUCT`, `UENUM` (and its values), `UPROPERTY` and `UFUN
 
 In any comment, wrap a reference to a specific enum value or property in single quotes, so it doesn't read as an ordinary word: "'None' leaves the choice to the project override", not "None leaves the choice to the project override"; "disable this and set 'Scale' instead". Name a property by its editor label in a comment that becomes a tooltip ('Hide When Untracked'), and by its identifier elsewhere ('bHideWhenUntracked').
 
+Where code must be a certain way for a reason that isn't obvious, say so in a comment beside it, with what goes wrong otherwise. For an exposed declaration, put that comment in the `.cpp`, beside the code it explains.
+
 Where a class holds replicated state, its doc comment says so. Don't note that a class holds none ("Local-only: holds no replicated state").
 
 ## Blueprint functions
