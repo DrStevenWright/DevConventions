@@ -1,13 +1,15 @@
 # Documentation
 
-These apply to the Markdown docs in every repo that follows DevConventions: `README.md`, `Docs/`, `AGENTS.md` files and `AgentDocs/`. Write `README.md` and `Docs/` as you write the code, not as a later pass; when to check the files for assistants is in [`GitWorkflow.md`](GitWorkflow.md). Use the spelling of the repo's `<Language>` (see [`Branding.md`](Branding.md)).
+These apply to the Markdown docs in every repo that follows DevConventions: `README.md`, `Docs/`, `ProjectRules/`, `AGENTS.md` files and `AgentDocs/`. Write `README.md` and `Docs/` as you write the code, not as a later pass; when to check the other files is in [`GitWorkflow.md`](GitWorkflow.md). Use the spelling of the repo's `<Language>` (see [`Branding.md`](Branding.md)).
 
 ## Who each file is for
 
 - **`README.md` and `Docs/` are for people:** what the project is, how to set it up and use it.
+- **`ProjectRules/`, in the repo's root, is for everyone who changes the repo,** person or assistant: the repo's own additions to these conventions, such as its git scopes. Any file may link to it. Keep these rules out of `Docs/`.
 - **`AGENTS.md` files are for AI assistants,** whichever one is used: the rules and context for working in the folder that holds the file and those below it. Keep them out of `Docs/`.
 - **`AgentDocs/`, in the repo's root, is for AI assistants too:** longer reference that only some tasks need. Only `AGENTS.md` files and other `AgentDocs/` files link to it.
-- **Links go one way.** An `AGENTS.md` or `AgentDocs/` file may point to source and docs. Source files, config comments and human-facing docs never send the reader to either; say there what the reader needs.
+- **Nothing else sends the reader to an `AGENTS.md` or `AgentDocs/` file:** not source files, config comments, `ProjectRules/` or human-facing docs. Say there what the reader needs.
+- **Rules never depend on `Docs/`.** Those pages change to suit their readers, so an `AGENTS.md`, `AgentDocs/` or `ProjectRules/` file doesn't link to them. State the rule there, or point to the source or config that shows it.
 - **Add no `CLAUDE.md` or `CLAUDE.local.md`.** Claude Code reads `AGENTS.md`, but by default not when either of those is in the working folder or above it.
 
 ## Keep it concise
