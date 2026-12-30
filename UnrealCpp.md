@@ -43,8 +43,7 @@ Names the editor derives from identifiers ("`<Prefix>` Pawn" in class pickers) s
 
 - **`<Prefix>`** goes on plugins, modules, log categories, repos and projects (`<Prefix>Core`, `Log<Prefix>XrPlatform`), and **`<MacroPrefix>`** only on macros.
 - **Prefix reflected types** (`UCLASS`, `USTRUCT`, `UENUM`, `UINTERFACE`): `A<Prefix>Pawn`, `E<Prefix>Hand`. Their names are global and UHT can't namespace them, so the prefix stops a clash with an engine or project type, which fails at load (most likely for names that copy the engine's pattern, such as `UInputTrigger…`).
-- **Plain C++ types, free functions and constants go in a `<Prefix>` namespace** instead, nested by module or area where useful, keeping Epic's letter prefix: `<Prefix>::Input::FMotionInputKey`, not `F<Prefix>MotionInputKey`; `<Prefix>::Math::ToYawOnly`. A narrow area within a module may nest once more (`<Prefix>::XrGame::Config::FindFirstEntry`), which also lets its names drop the area's word. Module classes (`F<Prefix>XrArbiterModule`) keep the prefix, because they appear in logs and crash stacks.
-- **Using namespaces:** never put `using` at global scope in a header; it leaks into every includer. In a header, write the namespace out or define the code inside its namespace block. In a `.cpp`, use the namespace block or list `using` declarations straight after the includes (`using <Prefix>::XrArbiter::FXrSelection;`), preferring declarations to `using namespace` so each file shows what it depends on.
+- **Plain C++ types, free functions and constants go in a `<Prefix>` namespace** instead (see [Namespaces](#namespaces)), keeping Epic's letter prefix: `<Prefix>::Input::FMotionInputKey`, not `F<Prefix>MotionInputKey`. Module classes (`F<Prefix>XrArbiterModule`) keep the prefix, because they appear in logs and crash stacks.
 
 ### Variables: members versus everything else
 
@@ -92,13 +91,25 @@ Exceptions: Epic's type prefixes on type names; `b` on bool members; `out` on re
 - **Macro parameters** use Epic's PascalCase (`<MacroPrefix>LOG(CategoryName, Verbosity, Format, ...)`).
 - **C# build files** (`.Build.cs`, `.Target.cs`) follow Epic's templates, e.g. the `ReadOnlyTargetRules Target` constructor argument.
 
+## Namespaces
+
+- **Name the second level for the subject,** not the plugin or module: `<Prefix>::<Subject>`.
+- **Prefer a compound name to another level** (`<Prefix>::HandHideReason`). Add a third level only where it groups something, and never a fourth. Anonymous namespaces don't count.
+- **A module's public utility functions go in one namespace,** named for the module without `<Prefix>` or a `Utils` suffix (`<Prefix>MathUtils` gives `<Prefix>::Math`). Here the module is the subject. A base module of general utilities uses `<Prefix>` itself.
+- **Before adding a namespace for a new type, look for a scope that already fits:** a namespace, class or struct.
+- **Group static members in a namespace, not a class,** unless they need access control or reflection (as a Blueprint function library does).
+- **Visibility decides where a constant lives:** a header if other files use it, an anonymous namespace if not.
+- **Subject decides a constant's group,** a named namespace, so related ones stay together. Always group vote and request reasons, even a lone one; group other constants once two or more relate.
+- **Every reason and request ID reads `<Brand>:<What>`,** with no space, private ones included, since they all show up at runtime. It guards against accidental collisions. Other IDs, such as action IDs and menu categories, take no prefix.
+- **Never put `using` at global scope in a header;** it leaks into every includer. In a header, write the namespace out or define the code inside its namespace block. In a `.cpp`, use the namespace block or list `using` declarations straight after the includes (`using <Prefix>::XrArbiter::FXrSelection;`), preferring declarations to `using namespace` so each file shows what it depends on.
+
 ## Files and folders
 
 Each module's `Source/<Module>/` has `Public/` and `Private/`.
 
 - **Public headers go in `Public/<Module>/`**, so every include names its module: `#include "<Prefix>Input/<Prefix>InputSettings.h"`. Module-only headers go in `Private/`.
 - **Define a function where its header expects it:** inline in its header, or in that header's own `.cpp` (`Foo.h`, `Foo.cpp`), never in a `.cpp` named after another header. A header with only types and inline functions gets no `.cpp`; UHT's generated code compiles on its own.
-- **Gather a module's free helper functions in one `<Module>Utils.h`** (`<Prefix>InputUtils.h`), with its `.cpp` if it needs one, rather than a header per topic, so they're easy to find. They go in the module's namespace; a `Utils` namespace inside it is optional. A set of helpers big enough to stand alone becomes its own module instead. This is for a feature module's helpers: a base module that is itself a collection of general utilities keeps a header per area (`<Prefix>DelegateUtils.h`, `<Prefix>ObjectUtils.h`), since the area is what names them. Helpers that serve only one area's types stay in that area's header, in a nested namespace named for the area (see Prefixes), rather than in the module's `Utils.h`.
+- **Gather a module's free helper functions in one `<Module>Utils.h`** (`<Prefix>InputUtils.h`; don't double a `Utils` the module name ends in), with its `.cpp` if it needs one, rather than a header per topic, so they're easy to find. A set of helpers big enough to stand alone becomes its own module instead. This is for a feature module's helpers: a base module that is itself a collection of general utilities keeps a header per area (`<Prefix>DelegateUtils.h`, `<Prefix>ObjectUtils.h`), since the area is what names them. Helpers that serve only one area's types stay in that area's header, in a namespace named for their subject, rather than in the module's `Utils.h`.
 - **Split a large `.cpp` only along clean lines,** into `<Header>_<Subcategory>.cpp` beside it (`<Prefix>XrArbiter_Runtimes.cpp`), and only when the parts are separate in what they do and what they use: each depends on the header's API, not on another part's file-local helpers or state.
 - **Split by area, not by kind of type.** An area is a set of files that work together or serve one purpose; a shared base class or name suffix doesn't make one. At about six to eight files, give an area a folder (such as `MotionController/`) with the same name under `Public/<Module>/` and `Private/`, so a header and its `.cpp` sit in the same place. At most two levels deep, module-wide files at the top, no `Classes/` or `Structs/` folders. A module of general utilities, such as a base module, has no real areas, so group its files however makes them easiest to find (`Utils/`, `Patterns/`).
 - **Split a module whose areas share little into modules**, rather than adding folders.
