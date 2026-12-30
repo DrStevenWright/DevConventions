@@ -206,7 +206,10 @@ Where a class holds replicated state, its doc comment says so. Don't note that a
 
 - Each module declares its `Log<Prefix><Module>` category in its public module header (`DECLARE_LOG_CATEGORY_EXTERN`) and defines it in the module's `.cpp`.
 - That `.cpp` also holds `IMPLEMENT_MODULE`, with `FDefaultModuleImpl` unless the module has real startup or shutdown logic. Don't add a module class just to log start-up.
-- **When a component's owner lacks something it needs,** the error gives the component's C++ class, the owner's class (not the instance name), what is missing, then "therefore" and the consequence: `U<Prefix>BodyComponent: owner class BP_<Prefix>Pawn_C has no XR manager, therefore the user's body cannot be estimated.`
+- **The category makes a message's scope obvious.** Each class or subject that logs has its own, even for a single message, defined in its `.cpp` with `DEFINE_LOG_CATEGORY_STATIC`. A subject that spans several files declares it in a private header instead. The module's category is only for module-wide messages and those with no clear scope.
+- **A category of this kind is named `Log<Prefix><Class>`,** without the letter prefix or a `Component` or `Subsystem` suffix (`Log<Prefix>XrManager`), or `Log<Prefix><Subject>`. The name is unique across the module, since unity builds merge `.cpp` files.
+- **A message doesn't repeat what its category says,** such as a class-name prefix. It keeps what the category can't give, such as the owner, user or hand.
+- **When a component's owner lacks something it needs,** the error gives the owner's class (not the instance name), what is missing, then "therefore" and the consequence; the category gives the component: `Owner class BP_<Prefix>Pawn_C has no XR manager, therefore the user's body cannot be estimated.`
 
 ## Open items
 
