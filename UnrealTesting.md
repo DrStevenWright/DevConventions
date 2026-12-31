@@ -49,7 +49,7 @@ Skip thin pass-throughs to the engine, plain getters, and tests that only restat
 
 - **Use a spec** for many independent scenarios (roughly eight or more), each needing fresh setup, with names worth reading as documentation, or with steps that span frames.
 - **Use a simple test** for a small API with a linear story: create it, use it, check it.
-- Put one-line setup in each `It`; use spec members and `BeforeEach` for longer setup shared by a `Describe`.
+- Put short, cheap setup in each `It`; use spec members and `BeforeEach` for longer or expensive setup shared by a `Describe`.
 - Give each assertion a message saying what it checks: the failure report shows only that.
 
 ## Speed and reliability
