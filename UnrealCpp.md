@@ -59,7 +59,7 @@ One difference from Epic's standard: **function arguments and local variables us
 
 - **camelCase bools start with a question word** (`is`, `has`, `can`, `should`, `was`, `does`, `needs`…), doing the job of the `b`: `isVisible`, never bare `visible` or `enabled`.
 - **Members always use Epic style, including the `b`,** reflected or not, so a name doesn't change when `UPROPERTY()` is added and matches the engine members beside it.
-- **No Blueprint exception for arguments.** `BlueprintCallable` functions and dynamic delegates use camelCase too: `FName::NameToDisplayString` turns `isActive` into "Is Active", as it does `bIsActive` (see Open items).
+- **No Blueprint exception for arguments.** `BlueprintCallable` functions and dynamic delegates use camelCase too: `FName::NameToDisplayString` turns `isActive` into "Is Active", as it does `bIsActive`.
 - Functions that return bool to report success may keep a verb name (`bool SetFloorTrackingOrigin()`); document what the return value means.
 - **Rider** flags camelCase arguments and locals with its built-in Unreal naming rules; turn those warnings off in your own settings.
 
@@ -160,7 +160,7 @@ Comments on `UCLASS`, `USTRUCT`, `UENUM` (and its values), `UPROPERTY` and `UFUN
   U<Prefix>HandMeshComponent* FindHandMesh(E<Prefix>Hand hand) const;
   ```
 
-In any comment, wrap a reference to a specific enum value or property in single quotes, so it doesn't read as an ordinary word: "'None' leaves the choice to the project override", not "None leaves the choice to the project override"; "disable this and set 'Scale' instead". Name a property by its editor label in a comment that becomes a tooltip ('Hide When Untracked'), and by its identifier elsewhere ('bHideWhenUntracked').
+In any comment, single-quote a code name only where it could read as ordinary English: a single word ('None', 'Scale') or an editor label ('Max Length'). Compound identifiers (LoadingPhase, bHideWhenUntracked) need no quotes. Double quotes mark literal text, as typed, logged or displayed, and ordinary words being quoted (the "once" state). Quote 'None' whether it is an enum value or an empty name: "'None' leaves the choice to the project override", not "None leaves the choice to the project override". A comment that becomes a tooltip names a property or enum value by its editor label ('Hide When Untracked'), and any other comment by its identifier (bHideWhenUntracked); the quoting test is the same for both. A comment becomes a tooltip only where the editor or Blueprint shows it, so a bare `UFUNCTION()`, such as a `GetOptions` provider, counts as any other.
 
 Where code must be a certain way for a reason that isn't obvious, say so in a comment beside it, with what goes wrong otherwise. For an exposed declaration, put that comment in the `.cpp`, beside the code it explains.
 
@@ -210,7 +210,3 @@ Where a class holds replicated state, its doc comment says so. Don't note that a
 - **A category of this kind is named `Log<Prefix><Class>`,** without the letter prefix or a `Component` or `Subsystem` suffix (`Log<Prefix>XrManager`), or `Log<Prefix><Subject>`. The name is unique across the module, since unity builds merge `.cpp` files.
 - **A message doesn't repeat what its category says,** such as a class-name prefix. It keeps what the category can't give, such as the owner, user or hand.
 - **When a component's owner lacks something it needs,** the error gives the owner's class (not the instance name), what is missing, then "therefore" and the consequence; the category gives the component: `Owner class BP_<Prefix>Pawn_C has no XR manager, therefore the user's body cannot be estimated.`
-
-## Open items
-
-- [ ] **Check Blueprint pin labels in UE 5.8.** Add a `BlueprintCallable` function and a dynamic multicast delegate with camelCase arguments (`isActive`, `hitActor`) and confirm the pins show "Is Active" and "Hit Actor". If not, revisit the no-Blueprint-exception rule.
